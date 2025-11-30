@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "yes_no_app_gif",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
