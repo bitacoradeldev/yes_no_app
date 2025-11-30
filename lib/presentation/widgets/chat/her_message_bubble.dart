@@ -50,7 +50,9 @@ class _ImageBubble extends StatelessWidget {
             width: size.width * 0.7,
             height: 150,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: const Text('Lorem Name esta enviando una imagen...'),
+            child: const Center(
+              child: Text('loading...', textAlign: TextAlign.center,),
+            ),
           );
         },
       ),
