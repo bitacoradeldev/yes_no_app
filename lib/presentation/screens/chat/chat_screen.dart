@@ -21,7 +21,7 @@ class ChatScreen extends StatelessWidget {
             ),
           ),
         ),
-        title: const Text('Lorem Name👩🏻‍💻'),
+        title: const Text('Lana Rhoades 😍👌🏻'),
         centerTitle: false,
       ),
       body: _ChatView(),
@@ -47,7 +47,7 @@ class _ChatView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final message = chatProvider.messageList[index];
                   return (message.fromWho == FromWho.hers)
-                  ? const HerMessageBubble()
+                  ? HerMessageBubble(message: message)
                   : MyMessageBubble( message: message);
                 },
               ),
