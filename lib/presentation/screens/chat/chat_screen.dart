@@ -6,13 +6,16 @@ import 'package:yes_no_app/presentation/widgets/chat/her_message_bubble.dart';
 import 'package:yes_no_app/presentation/widgets/chat/my_message_bubble.dart';
 import 'package:yes_no_app/presentation/widgets/shared/message_field_box.dart';
 
+// `ChatScreen` es el widget principal de la pantalla de chat.
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // `AppBar` de la pantalla.
       appBar: AppBar(
+        // Añade un `CircleAvatar` con una imagen de perfil.
         leading: Padding(
           padding: EdgeInsets.all(4.0),
           child: CircleAvatar(
@@ -21,18 +24,21 @@ class ChatScreen extends StatelessWidget {
             ),
           ),
         ),
+        // Título de la `AppBar`.
         title: const Text('Lana Rhoades 😍👌🏻'),
         centerTitle: false,
       ),
+      // El cuerpo de la pantalla es `_ChatView`.
       body: _ChatView(),
     );
   }
 }
 
+// `_ChatView` es un widget que construye la vista del chat.
 class _ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-
+    // Obtiene una instancia de `ChatProvider` para acceder al estado del chat.
     final chatProvider = context.watch<ChatProvider>();
 
     return SafeArea(
@@ -40,20 +46,27 @@ class _ChatView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Column(
           children: [
+            // `Expanded` permite que el `ListView` ocupe todo el espacio disponible.
             Expanded(
+              // `ListView.builder` construye la lista de mensajes de manera eficiente.
               child: ListView.builder(
+                // Asigna el `ScrollController` para gestionar el desplazamiento.
                 controller: chatProvider.chatScrollController,
+                // El número de mensajes en la lista.
                 itemCount: chatProvider.messageList.length,
+                // `itemBuilder` construye cada elemento de la lista.
                 itemBuilder: (context, index) {
                   final message = chatProvider.messageList[index];
+                  // Decide qué `MessageBubble` usar según quién envió el mensaje.
                   return (message.fromWho == FromWho.hers)
-                  ? HerMessageBubble(message: message)
-                  : MyMessageBubble( message: message);
+                      ? HerMessageBubble(message: message)
+                      : MyMessageBubble(message: message);
                 },
               ),
             ),
-            // Caja de texto de mensajes(el input)
+            // `MessageFieldBox` es el campo de entrada de texto para enviar mensajes.
             MessageFieldBox(
+              // `onValue` es un `callback` que se ejecuta al enviar un mensaje.
               onValue: chatProvider.sendMessage,
             ),
           ],
