@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Yes no app',
-        theme: AppTheme(selectedColor: 3).theme(),
+        theme: AppTheme(selectedColor: 4).theme(),
         debugShowCheckedModeBanner: false,
         home: const ChatScreen(),
       ),
